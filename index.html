@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c151b">
+  <meta name="description" content="Drive a WDP-4D diesel locomotive through a changing Indian railway landscape. An endless train simulator in your browser.">
+  <title>Endless Run · Indian Rail Sim</title>
+  <link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BkitCzQJ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-B11Oa9x6.css">
+</head>
+<body data-screen="loading">
+  <div id="world" aria-hidden="true"></div>
+  <div id="shade"></div>
+  <div id="loading" role="status">
+    <div class="rails"></div>
+    <h1>ENDLESS <em>RUN</em></h1>
+    <progress id="progress" value="0" max="100"></progress>
+    <div class="row"><span id="status">Preparing simulator</span><span id="percent"></span></div>
+    <button id="retry" hidden>Reload</button>
+    <noscript>Enable JavaScript to drive the train.</noscript>
+  </div>
+  <div id="brand">
+    <svg viewBox="0 0 64 39" aria-hidden="true"><path fill="currentColor" d="M0 4h39L35 9H5zm6 9h26l-4 5H11zm6 9h13l-4 5h-4zM44 4h10L30 35H20zm14 0h6L41 35h-7z"/></svg>
+    INDIAN RAIL SIM
+  </div>
+  <div id="utilities">
+    <button id="driveMute" data-icon="sound" aria-label="Mute sound" title="Mute sound"></button>
+    <button id="full" data-icon="full" aria-label="Full screen" title="Full screen"></button>
+    <button id="pause" data-icon="pause" title="Pause (Esc)" aria-label="Pause"></button>
+  </div>
+  <main id="home" hidden>
+    <h1>ENDLESS<br><em>RUN</em><i class="rails"></i></h1>
+    <div id="description">WDP-4D <span></span> 40090 <span></span> SILIGURI</div>
+    <button class="primary" id="start" data-icon="play">Start journey <b>→</b></button>
+    <div class="menu">
+      <button data-panel="journey" data-icon="sliders">Journey settings</button>
+      <button data-panel="help" data-icon="book">How to play</button>
+      <button data-panel="preferences" data-icon="gear">Audio &amp; graphics</button>
+    </div>
+    <div id="summary"></div>
+  </main>
+  <section id="hud" hidden aria-label="Driving controls">
+    <div id="station" class="glass">
+      <div><span class="caption" id="serviceLabel">Next station</span><strong id="destination"></strong></div>
+      <button id="call">Request stop</button>
+    </div>
+    <div id="console">
+      <div id="cue"><span id="hint" role="status"></span><button class="primary" id="depart"></button></div>
+      <div class="glass" id="instruments">
+        <div id="dial">
+          <svg viewBox="0 0 120 104" aria-hidden="true">
+            <path pathLength="100" d="M21 93a51 51 0 1 1 78 0"></path>
+            <path id="arc" pathLength="100" d="M21 93a51 51 0 1 1 78 0"></path>
+          </svg>
+          <strong id="speed">0</strong><span class="caption">km/h</span><small id="direction"></small>
+        </div>
+        <div id="handles">
+          <div class="row"><span class="caption">Throttle</span><output id="power"></output></div>
+          <div class="row"><button id="down" aria-label="Reduce throttle">−</button><button id="notches" aria-label="Return to idle"></button><button id="up" aria-label="Increase throttle">+</button></div>
+          <div class="row"><label class="caption" for="automatic">Train brake</label><output id="applied"></output></div>
+          <input type="range" id="automatic" value="0" aria-label="Train brake">
+        </div>
+      </div>
+    </div>
+    <div id="tools" class="glass">
+      <button id="horn" data-icon="horn" aria-label="Hold horn">Horn</button>
+      <button id="headlights" data-icon="light">Lights</button>
+      <button data-panel="cameras" data-icon="camera">Camera</button>
+      <button data-panel="controls" data-icon="sliders">Controls</button>
+      <button id="cinema" data-icon="film" title="Hide controls (V)">Cinema</button>
+    </div>
+    <button id="enableSound" hidden>Enable sound</button>
+  </section>
+  <button id="restore" aria-label="Show controls" hidden></button>
+  <dialog id="sheet" aria-labelledby="heading">
+    <div class="row heading"><h2 id="heading"></h2><button id="back" data-icon="close" aria-label="Close"></button></div>
+    <section id="cameras" hidden>
+      <div class="pair"><button id="seat1">Cab 1</button><button id="seat2">Cab 2</button></div>
+      <label class="row" hidden>Passenger views<select id="car"></select></label>
+      <div id="cabViews"><button id="deskView">Desk</button><button id="switchView">Switches</button><button id="accessView">Side window</button></div>
+    </section>
+    <section id="journey" hidden>
+      <p>Choose your starting conditions.</p>
+      <button id="done" class="primary">Done</button>
+    </section>
+    <section id="break" hidden>
+      <button id="resume" class="primary" data-icon="play">Resume journey</button>
+      <div class="menu">
+        <button data-panel="cameras" data-icon="camera">Camera</button>
+        <button data-panel="preferences" data-icon="gear">Audio &amp; graphics</button>
+        <button data-panel="help" data-icon="book">How to play</button>
+        <button id="restart">Restart journey</button>
+        <button id="return">Return to menu</button>
+      </div>
+    </section>
+    <section id="confirm" hidden>
+      <p>Your current run will end.</p>
+      <div class="pair"><button id="cancel">Cancel</button><button id="accept" class="primary"></button></div>
+    </section>
+    <section id="controls" hidden>
+      <div class="row"><span id="rpm"></span><button id="engine">Start engine</button></div>
+      <p class="caption">Travel direction</p>
+      <div class="pair"><button id="forward">Forward</button><button id="neutral">Neutral</button><button id="reverse">Reverse</button></div>
+      <label>Locomotive brake <output id="pressure"></output><input id="independent" type="range" value="100"></label>
+      <div class="pair"><button id="release">Release</button><button id="fullBrake">Full brake</button></div>
+      <div class="row"><span id="air"></span><button id="emergency">Emergency brake</button></div>
+      <p class="caption" id="cabLabel">Cab 1</p>
+      <div class="pair"><button id="wiper">Wipers</button><button id="lamp">Cab light</button><button id="window">Window</button></div>
+      <div class="pair"><button id="door">Crew door</button><button id="generator">Power car</button></div>
+      <button id="covers" hidden>Close hood covers</button>
+      <details><summary>Engine switches</summary><div class="pair"><button id="fuel">Fuel pump</button><button id="run">Run</button><button id="field">Field</button></div></details>
+      <p id="controlHint"></p>
+    </section>
+    <section id="help" hidden>
+      <h3>Start driving</h3>
+      <p>In Assisted, press <b>Depart</b> to select forward, release the brakes and take power. With a cold start, start the engine first. Use + and − to change throttle. Tap the yellow bars for idle.</p>
+      <h3>Stop at a station</h3>
+      <p>Choose <b>Request stop</b> early for automatic braking. Leave it off to pass through. When parked, choose <b>Board</b>, wait for the countdown, then close the doors.</p>
+      <h3>Manual driving</h3>
+      <p>Open <b>Controls</b>, select Forward or Reverse, release the locomotive brake and wait for pressure to drop. Increase throttle. Use the train brake to stop. For boarding, apply full locomotive brake and select Neutral. Release the train brake before departure.</p>
+      <h3>Enjoy the view</h3>
+      <p>Choose Camera for cab, coach and trackside views. Drag to look around the cab or move the free camera. Tap anywhere to return from Cinema.</p>
+      <h3>Keyboard</h3>
+      <div class="keys"><kbd>W / S</kbd>Throttle up / down<kbd>I</kbd>Idle<kbd>A / Z</kbd>Train brake / release<kbd>B / R</kbd>Loco brake / release<kbd>H / L</kbd>Horn (hold) / lights<kbd>C / V</kbd>Camera / cinema<kbd>M</kbd>Mute<kbd>P / Esc</kbd>Pause or resume</div>
+    </section>
+    <section id="preferences" hidden>
+      <label>Master volume <output id="driveLevel">80%</output><input id="driveVolume" type="range" value="80"></label>
+      <label>Wind &amp; rails <output id="rideLevel">100%</output><input id="rideVolume" type="range" value="100" max="150"></label>
+      <label>Surroundings <output id="worldLevel">100%</output><input id="worldVolume" type="range" value="100" max="150"></label>
+      <span hidden id="rideSource"></span><span hidden id="soundSource"></span>
+    </section>
+  </dialog>
+</body>
+</html>
