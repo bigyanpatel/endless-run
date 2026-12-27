@@ -7,8 +7,8 @@
   <meta name="description" content="Drive a WDP-4D diesel locomotive through a changing Indian railway landscape. An endless train simulator in your browser.">
   <title>Endless Run · Indian Rail Sim</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-BkitCzQJ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-B11Oa9x6.css">
+  <script type="module" crossorigin src="./assets/index-Ctb92fNZ.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CjXj9JS4.css">
 </head>
 <body data-screen="loading">
   <div id="world" aria-hidden="true"></div>
@@ -47,7 +47,14 @@
       <button id="call">Request stop</button>
     </div>
     <div id="console">
-      <div id="cue"><span id="hint" role="status"></span><button class="primary" id="depart"></button></div>
+      <div id="cue">
+        <div id="lesson" hidden>
+          <div class="row"><span class="caption" id="step"></span><button id="skip">Skip guide</button></div>
+          <div id="prompt" role="status"></div>
+        </div>
+        <span id="hint" role="status"></span>
+        <button class="primary" id="depart"></button>
+      </div>
       <div class="glass" id="instruments">
         <div id="dial">
           <svg viewBox="0 0 120 104" aria-hidden="true">
@@ -57,8 +64,11 @@
           <strong id="speed">0</strong><span class="caption">km/h</span><small id="direction"></small>
         </div>
         <div id="handles">
-          <div class="row"><span class="caption">Throttle</span><output id="power"></output></div>
-          <div class="row"><button id="down" aria-label="Reduce throttle">−</button><button id="notches" aria-label="Return to idle"></button><button id="up" aria-label="Increase throttle">+</button></div>
+          <div class="row"><label for="throttle" class="caption">Throttle</label><output id="power" for="throttle"></output></div>
+          <div id="lever">
+            <input id="throttle" type="range" min="0" max="8" step="1" value="0" aria-describedby="prompt">
+            <div id="detents" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span></div>
+          </div>
           <div class="row"><label class="caption" for="automatic">Train brake</label><output id="applied"></output></div>
           <input type="range" id="automatic" value="0" aria-label="Train brake">
         </div>
@@ -115,7 +125,8 @@
     </section>
     <section id="help" hidden>
       <h3>Start driving</h3>
-      <p>In Assisted, press <b>Depart</b> to select forward, release the brakes and take power. With a cold start, start the engine first. Use + and − to change throttle. Tap the yellow bars for idle.</p>
+      <p>Press <b>Start engine</b> and wait for air pressure. Follow the first drive guide to select forward, release the locomotive brake and drag the throttle to <b>3</b>. Replay it from <b>Journey settings → First drive guide</b>.</p>
+      <p>With the guide off, <b>Depart</b> in Assisted handles direction, brake release and power. Move the throttle right for more power or back to 0 for idle.</p>
       <h3>Stop at a station</h3>
       <p>Choose <b>Request stop</b> early for automatic braking. Leave it off to pass through. When parked, choose <b>Board</b>, wait for the countdown, then close the doors.</p>
       <h3>Manual driving</h3>
