@@ -7,8 +7,8 @@
   <meta name="description" content="Drive a WDP-4D diesel locomotive through a changing Indian railway landscape. An endless train simulator in your browser.">
   <title>Endless Run · Indian Rail Sim</title>
   <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-Ctb92fNZ.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CjXj9JS4.css">
+  <script type="module" crossorigin src="./assets/index-CNKv0sbS.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C5fz9J7c.css">
 </head>
 <body data-screen="loading">
   <div id="world" aria-hidden="true"></div>
@@ -19,6 +19,10 @@
     <progress id="progress" value="0" max="100"></progress>
     <div class="row"><span id="status">Preparing simulator</span><span id="percent"></span></div>
     <button id="retry" hidden>Reload</button>
+    <div id="soundOptions" hidden>
+      <button class="primary" id="retrySound">Retry sound</button>
+      <button id="skipSound">Play with synthesized sounds</button>
+    </div>
     <noscript>Enable JavaScript to drive the train.</noscript>
   </div>
   <div id="brand">
